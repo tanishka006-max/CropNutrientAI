@@ -1,0 +1,224 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String          @id @default(uuid())
+  email             String          @unique
+  passwordHash      String          @map("password_hash")
+  name              String
+  role              UserRole        @default(farmer)
+  avatar            String?
+  phone             String?
+  location          String?
+  preferredLanguage Language        @default(en) @map("preferred_language")
+  refreshTokenHash  String?         @map("refresh_token_hash")
+  createdAt         DateTime        @default(now()) @map("created_at")
+  updatedAt         DateTime        @updatedAt @map("updated_at")
+  analyses          Analysis[]
+  passwordResets    PasswordReset[]
+  reports           Report[]
+  reviews           Review[]
+
+  @@map("users")
+}
+
+model PasswordReset {
+  id        String    @id @default(uuid())
+  userId    String    @map("user_id")
+  tokenHash String    @map("token_hash")
+  expiresAt DateTime  @map("expires_at")
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("password_resets")
+}
+
+model UploadedImage {
+  id          String    @id @default(uuid())
+  s3Key       String    @map("s3_key")
+  originalUrl String    @map("original_url")
+  mimeType    String    @map("mime_type")
+  fileSize    Int       @map("file_size")
+  width       Int
+  height      Int
+  createdAt   DateTime  @default(now()) @map("created_at")
+  analysis    Analysis?
+
+  @@map("uploaded_images")
+}
+
+model Analysis {
+  id                   String         @id @default(uuid())
+  userId               String         @map("user_id")
+  uploadedImageId      String         @unique @map("uploaded_image_id")
+  cropType             CropType       @map("crop_type")
+  status               AnalysisStatus @default(pending)
+  location             String?
+  inferenceLatencyMs   Int?           @map("inference_latency_ms")
+  modelVersion         String?        @map("model_version")
+  lowConfidenceWarning Boolean        @default(false) @map("low_confidence_warning")
+  jobId                String?        @map("job_id")
+  errorMessage         String?        @map("error_message")
+  createdAt            DateTime       @default(now()) @map("created_at")
+  updatedAt            DateTime       @updatedAt @map("updated_at")
+  uploadedImage        UploadedImage  @relation(fields: [uploadedImageId], references: [id], onDelete: Cascade)
+  user                 User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  gradCam              GradCam?
+  prediction           Prediction?
+  report               Report?
+  reviews              Review[]
+
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt])
+  @@map("analyses")
+}
+
+model Prediction {
+  id                String           @id @default(uuid())
+  analysisId        String           @unique @map("analysis_id")
+  primaryDeficiency DeficiencyType   @map("primary_deficiency")
+  confidence        Float
+  severity          SeverityLevel
+  symptoms          String[]         @default([])
+  probabilities     Json
+  createdAt         DateTime         @default(now()) @map("created_at")
+  analysis          Analysis         @relation(fields: [analysisId], references: [id], onDelete: Cascade)
+  recommendations   Recommendation[]
+
+  @@map("predictions")
+}
+
+model Recommendation {
+  id                String     @id @default(uuid())
+  predictionId      String     @map("prediction_id")
+  name              String
+  type              String
+  dosage            Float
+  applicationMethod String     @map("application_method")
+  timing            String
+  warnings          String[]   @default([])
+  exceedsLimit      Boolean    @default(false) @map("exceeds_limit")
+  prediction        Prediction @relation(fields: [predictionId], references: [id], onDelete: Cascade)
+
+  @@map("recommendations")
+}
+
+model GradCam {
+  id                  String   @id @default(uuid())
+  analysisId          String   @unique @map("analysis_id")
+  heatmapUrl          String   @map("heatmap_url")
+  affectedRegions     String[] @default([]) @map("affected_regions")
+  interpretationText  String   @map("interpretation_text")
+  confidenceReasoning String   @map("confidence_reasoning")
+  featureImportance   Json     @map("feature_importance")
+  explainabilityScore Float    @map("explainability_score")
+  createdAt           DateTime @default(now()) @map("created_at")
+  analysis            Analysis @relation(fields: [analysisId], references: [id], onDelete: Cascade)
+
+  @@map("grad_cams")
+}
+
+model Review {
+  id                  String          @id @default(uuid())
+  analysisId          String          @map("analysis_id")
+  reviewerId          String          @map("reviewer_id")
+  isCorrect           Boolean         @map("is_correct")
+  correctedDeficiency DeficiencyType? @map("corrected_deficiency")
+  rating              Int
+  feedback            String?
+  flagForRetraining   Boolean         @default(false) @map("flag_for_retraining")
+  escalated           Boolean         @default(false)
+  reviewedAt          DateTime        @default(now()) @map("reviewed_at")
+  analysis            Analysis        @relation(fields: [analysisId], references: [id], onDelete: Cascade)
+  reviewer            User            @relation(fields: [reviewerId], references: [id], onDelete: Cascade)
+
+  @@map("reviews")
+}
+
+model Report {
+  id         String       @id @default(uuid())
+  analysisId String       @unique @map("analysis_id")
+  userId     String       @map("user_id")
+  status     ReportStatus @default(pending)
+  pdfUrl     String?      @map("pdf_url")
+  s3Key      String?      @map("s3_key")
+  createdAt  DateTime     @default(now()) @map("created_at")
+  updatedAt  DateTime     @updatedAt @map("updated_at")
+  analysis   Analysis     @relation(fields: [analysisId], references: [id], onDelete: Cascade)
+  user       User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("reports")
+}
+
+model ModelVersion {
+  id              String   @id @default(uuid())
+  version         String   @unique
+  overallAccuracy Float    @map("overall_accuracy")
+  isActive        Boolean  @default(false) @map("is_active")
+  metadata        Json?
+  deployedAt      DateTime @default(now()) @map("deployed_at")
+
+  @@map("model_versions")
+}
+
+enum UserRole {
+  farmer
+  agronomist
+  extension_officer
+  researcher
+  admin
+}
+
+enum Language {
+  en
+  hi
+  mr
+  ta
+  te
+}
+
+enum CropType {
+  rice
+  wheat
+  maize
+  other
+}
+
+enum DeficiencyType {
+  nitrogen
+  phosphorus
+  potassium
+  iron
+  zinc
+  healthy
+}
+
+enum SeverityLevel {
+  mild
+  moderate
+  severe
+}
+
+enum AnalysisStatus {
+  pending
+  processing
+  completed
+  failed
+  reviewed
+  corrected
+}
+
+enum ReportStatus {
+  pending
+  generating
+  ready
+  failed
+}

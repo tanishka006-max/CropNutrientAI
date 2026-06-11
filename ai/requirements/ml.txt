@@ -1,0 +1,17 @@
+# Deep Learning
+tensorflow==2.20.0
+tf_keras
+
+# Computer Vision
+opencv-python-headless>=4.9.0.80
+Pillow>=10.0.1,<12.0
+
+# ML Utilities
+scikit-learn>=1.6.0
+pandas>=2.2.0
+
+# Model Export
+tf2onnx>=1.16.0
+
+# Core numeric (numpy 2.0-2.0.x for numba + matplotlib compatibility)
+numpy>=2.0,<2.1

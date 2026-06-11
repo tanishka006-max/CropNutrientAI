@@ -1,0 +1,28 @@
+# API Framework
+fastapi>=0.115.2,<1.0
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.18
+pydantic>=2.9.2
+pydantic-settings>=2.0.3
+
+# Database
+sqlalchemy>=2.0.23
+alembic>=1.12.1
+psycopg2-binary>=2.9.9
+
+# AWS / Storage
+boto3>=1.29.7
+
+# Auth / Security
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+
+# Configuration
+python-dotenv>=1.0.0
+PyYAML>=6.0.1
+
+# Logging
+loguru>=0.7.2
+
+# File serving
+aiofiles>=23.2.1

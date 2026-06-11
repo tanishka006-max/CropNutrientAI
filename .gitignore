@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+venv/
+.venv/
+
+# AI Model files (large — use Git LFS instead)
+*.h5
+*.keras
+*.pt
+*.pth
+*.onnx
+*.pkl
+
+# Dataset / images
+dataset/
+data/
+*.zip
+*.tar.gz
+
+# Node.js (frontend)
+node_modules/
+.next/
+out/
+
+# OS files
+.DS_Store
+Thumbs.db

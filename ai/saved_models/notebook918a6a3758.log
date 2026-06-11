@@ -1,0 +1,54 @@
+[{"stream_name":"stderr","time":7.401566671,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.401654895,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.401661516,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.40166547,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.991985382,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.992041966,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.992048217,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.992053186,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":9.082428594,"data":"Dataset structure:\n"}
+,{"stream_name":"stdout","time":9.082469108,"data":"datasets/\n"}
+,{"stream_name":"stdout","time":9.082473661,"data":"  tanishkasunil/\n"}
+,{"stream_name":"stdout","time":9.082477064,"data":"    cropnutrient-deficiency-dataset/\n"}
+,{"stream_name":"stdout","time":9.082480471,"data":"      valid/\n"}
+,{"stream_name":"stdout","time":9.091693695,"data":"__notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":9.332065853,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":9.33209037,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":9.332095698,"data":"  File \"/usr/local/lib/python3.12/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":9.332282089,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":9.332297551,"data":"  File \"/usr/local/lib/python3.12/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":9.332478455,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":9.332627297,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":9.332646826,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":9.332651188,"data":"Exception encountered at \"In [3]\":\n"}
+,{"stream_name":"stderr","time":9.332654784,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":9.332659001,"data":"FileNotFoundError                         Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":9.332663075,"data":"/tmp/ipykernel_23/3928106599.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":9.332667842,"data":"      1 import shutil\n"}
+,{"stream_name":"stderr","time":9.332671577,"data":"----\u003e 2 shutil.copy('/kaggle/working/model_retrained.h5', '/kaggle/working/output/model_retrained.h5')\n"}
+,{"stream_name":"stderr","time":9.332676119,"data":"\n"}
+,{"stream_name":"stderr","time":9.332679989,"data":"/usr/lib/python3.12/shutil.py in copy(src, dst, follow_symlinks)\n"}
+,{"stream_name":"stderr","time":9.332684279,"data":"    433     if os.path.isdir(dst):\n"}
+,{"stream_name":"stderr","time":9.332687743,"data":"    434         dst = os.path.join(dst, os.path.basename(src))\n"}
+,{"stream_name":"stderr","time":9.332691881,"data":"--\u003e 435     copyfile(src, dst, follow_symlinks=follow_symlinks)\n"}
+,{"stream_name":"stderr","time":9.332704732,"data":"    436     copymode(src, dst, follow_symlinks=follow_symlinks)\n"}
+,{"stream_name":"stderr","time":9.332708379,"data":"    437     return dst\n"}
+,{"stream_name":"stderr","time":9.332711695,"data":"\n"}
+,{"stream_name":"stderr","time":9.332714941,"data":"/usr/lib/python3.12/shutil.py in copyfile(src, dst, follow_symlinks)\n"}
+,{"stream_name":"stderr","time":9.332792665,"data":"    258         os.symlink(os.readlink(src), dst)\n"}
+,{"stream_name":"stderr","time":9.332814705,"data":"    259     else:\n"}
+,{"stream_name":"stderr","time":9.332837238,"data":"--\u003e 260         with open(src, 'rb') as fsrc:\n"}
+,{"stream_name":"stderr","time":9.332851729,"data":"    261             try:\n"}
+,{"stream_name":"stderr","time":9.332870493,"data":"    262                 with open(dst, 'wb') as fdst:\n"}
+,{"stream_name":"stderr","time":9.332887532,"data":"\n"}
+,{"stream_name":"stderr","time":9.332902554,"data":"FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/working/model_retrained.h5'\n"}
+,{"stream_name":"stderr","time":9.332942653,"data":"\n"}
+,{"stream_name":"stderr","time":11.492071245,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":11.492128962,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":11.648988415,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":11.649047202,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":12.262255399,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":12.548719355,"data":"[NbConvertApp] Writing 9248 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":14.847868531,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":15.636542095,"data":"[NbConvertApp] Writing 282290 bytes to __results__.html\n"}
+]
